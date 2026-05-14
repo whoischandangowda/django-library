@@ -1,0 +1,25 @@
+{% extends 'books/base.html' %}
+
+
+{% block content %}
+<h1>Return Book</h1>
+
+
+<div style="background: #fff; padding: 2rem; border-radius: 5px;">
+    <h2>{{ borrowing.book.title }}</h2>
+    <p>Author: {{ borrowing.book.author.name }}</p>
+    <p>Borrowed Date: {{ borrowing.borrowed_date|date }}</p>
+    <p>Due Date: {{ borrowing.due_date|date }}</p>
+    {% if borrowing.is_overdue %}
+        <div style="background: #f8d7da; padding: 1rem; margin: 1rem 0; border-radius: 5px; color: #721c24;">
+            <p><strong>Book is overdue!</strong></p>
+            <p>Fine Amount: ${{ fine }}</p>
+        </div>
+    {% endif %}
+       <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Return</button>
+        <a href="{% url 'books:user_borrowings' %}" class="btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}

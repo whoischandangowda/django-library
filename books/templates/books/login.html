@@ -1,0 +1,42 @@
+{% extends 'books/base.html' %}
+
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 5px;">
+    <h1>Login</h1>
+   
+    <form method="post" style="margin-top: 1rem;">
+        {% csrf_token %}
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_username" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Username:</label>
+            <input type="text" name="username" id="id_username" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_password" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Password:</label>
+            <input type="password" name="password" id="id_password" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+        </div>
+       
+        {% if form.errors %}
+            <div style="background: #f8d7da; color: #721c24; padding: 0.5rem; margin-bottom: 1rem; border-radius: 3px;">
+                Invalid username or password.
+            </div>
+        {% endif %}
+       
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+   
+    <p style="margin-top: 1rem; text-align: center;">
+        Don't have an account? <a href="{% url 'books:register' %}">Register here</a>
+    </p>
+   
+    <hr style="margin: 1rem 0;">
+   
+    <p style="text-align: center; font-size: 0.9rem;">
+        <a href="/admin/login/">Admin Login</a>
+    </p>
+</div>
+{% endblock %}

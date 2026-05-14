@@ -1,0 +1,30 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>Book Catalog</h1>
+<form method="get" style="margin: 1rem 0;">
+    <input type="text" name="search" placeholder="Search by title, author, or ISBN" value="{{ search_query }}" style="padding: 0.5rem; width: 300px;">
+    <select name="availability" style="padding: 0.5rem;">
+        <option value="">All Books</option>
+        <option value="available" {% if availability == 'available' %}selected{% endif %}>Available Only</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<div class="book-grid">
+    {% for book in books %}
+        <div class="book-card">
+            <h3><a href="{% url 'books:book_detail' book.id %}">{{ book.title }}</a></h3>
+            <p><strong>Author:</strong> <a href="{% url 'books:author_detail' book.author.id %}">{{ book.author.name }}</a></p>
+            <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+            <p><strong>Year:</strong> {{ book.publication_year }}</p>
+            <p><strong>Available:</strong> {{ book.available_copies }}/{{ book.total_copies }}</p>
+            {% if book.is_available %}
+                <a href="{% url 'books:borrow_book' book.id %}" class="btn btn-primary">Borrow</a>
+            {% else %}
+                <span class="btn" style="background: #6c757d; color: #fff;">Not Available</span>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

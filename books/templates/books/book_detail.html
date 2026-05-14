@@ -1,0 +1,24 @@
+{% extends 'books/base.html' %}
+
+
+{% block content %}
+<h1>{{ book.title }}</h1>
+
+
+<div style="background: #fff; padding: 2rem; border-radius: 5px;">
+    <p><strong>Author:</strong> <a href="{% url 'books:author_detail' book.author.id %}">{{ book.author.name }}</a></p>
+    <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+    <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+    <p><strong>Publication Year:</strong> {{ book.publication_year }}</p>
+    <p><strong>Description:</strong> {{ book.description|default:"No description available." }}</p>
+    <p><strong>Available Copies:</strong> {{ book.available_copies }}/{{ book.total_copies }}</p>
+   
+    {% if book.is_available %}
+        <a href="{% url 'books:borrow_book' book.id %}" class="btn btn-primary">Borrow This Book</a>
+    {% else %}
+        <p><strong>Status:</strong> Not available</p>
+    {% endif %}
+   
+    <a href="{% url 'books:book_list' %}" class="btn">Back to Catalog</a>
+</div>
+{% endblock %}

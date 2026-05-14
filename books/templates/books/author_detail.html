@@ -1,0 +1,22 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>{{ author.name }}</h1>
+<div style="background: #fff; padding: 2rem; border-radius: 5px;">
+    <p><strong>Born:</strong> {{ author.birth_date|default:"Unknown" }}</p>
+    <p><strong>Biography:</strong> {{ author.bio|default:"No biography available." }}</p>
+    <h2>Books by {{ author.name }}</h2>
+    <div class="book-grid" style="margin-top: 1rem;">
+        {% for book in books %}
+            <div class="book-card">
+                <h3><a href="{% url 'books:book_detail' book.id %}">{{ book.title }}</a></h3>
+                <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+                <p><strong>Year:</strong> {{ book.publication_year }}</p>
+                <p><strong>Available:</strong> {{ book.available_copies }}/{{ book.total_copies }}</p>
+            </div>
+        {% empty %}
+            <p>No books found.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'books:book_list' %}" class="btn">Back to Books</a>
+</div>
+{% endblock %}

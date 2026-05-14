@@ -1,0 +1,15 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>Borrow Book</h1>
+<div style="background: #fff; padding: 2rem; border-radius: 5px;">
+    <h2>{{ book.title }}</h2>
+    <p>Author: {{ book.author.name }}</p>
+   
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Confirm Borrow</button>
+        <a href="{% url 'books:book_detail' book.id %}" class="btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}

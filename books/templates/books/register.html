@@ -1,0 +1,80 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 5px;">
+    <h1>Register New Account</h1>
+    <form method="post" style="margin-top: 1rem;">
+        {% csrf_token %}
+        <div style="margin-bottom: 1rem;">
+            <label for="id_username" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Username:</label>
+            <input type="text" name="username" id="id_username" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+            {% if form.username.errors %}
+                <div style="color: red; font-size: 0.9rem; margin-top: 0.3rem;">
+                    {{ form.username.errors }}
+                </div>
+            {% endif %}
+            <small style="color: #666;">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</small>
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_first_name" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">First Name:</label>
+            <input type="text" name="first_name" id="id_first_name" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_last_name" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Last Name:</label>
+            <input type="text" name="last_name" id="id_last_name" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_email" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Email:</label>
+            <input type="email" name="email" id="id_email" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+            {% if form.email.errors %}
+                <div style="color: red; font-size: 0.9rem; margin-top: 0.3rem;">
+                    {{ form.email.errors }}
+                </div>
+            {% endif %}
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_password1" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Password:</label>
+            <input type="password" name="password1" id="id_password1" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+            {% if form.password1.errors %}
+                <div style="color: red; font-size: 0.9rem; margin-top: 0.3rem;">
+                    {{ form.password1.errors }}
+                </div>
+            {% endif %}
+            <small style="color: #666;">
+                Your password must contain at least 8 characters and can't be too common.
+            </small>
+        </div>
+       
+        <div style="margin-bottom: 1rem;">
+            <label for="id_password2" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Confirm Password:</label>
+            <input type="password" name="password2" id="id_password2" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 3px;">
+            {% if form.password2.errors %}
+                <div style="color: red; font-size: 0.9rem; margin-top: 0.3rem;">
+                    {{ form.password2.errors }}
+                </div>
+            {% endif %}
+        </div>
+       
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+    </form>
+   
+    <p style="margin-top: 1rem; text-align: center;">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </p>
+   
+    <hr style="margin: 1rem 0;">
+   
+    <p style="text-align: center; font-size: 0.9rem;">
+        <a href="/admin/login/">Admin Login</a>
+    </p>
+</div>
+{% endblock %}

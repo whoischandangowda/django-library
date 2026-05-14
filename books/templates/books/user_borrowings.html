@@ -1,0 +1,31 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>My Borrowings</h1>
+<h2>Currently Borrowed</h2>
+{% for borrowing in active_borrowings %}
+    <div style="background: #fff; padding: 1rem; margin-bottom: 1rem; border-radius: 5px;">
+        <p><strong>{{ borrowing.book.title }}</strong> by {{ borrowing.book.author.name }}</p>
+        <p>Borrowed: {{ borrowing.borrowed_date|date }}</p>
+        <p>Due Date: {{ borrowing.due_date|date }}</p>
+        {% if borrowing.is_overdue %}
+            <p style="color: red;">OVERDUE! Fine: ${{ borrowing.calculate_fine }}</p>
+        {% endif %}
+        <a href="{% url 'books:return_book' borrowing.id %}" class="btn btn-danger">Return Book</a>
+    </div>
+{% empty %}
+    <p>No active borrowings.</p>
+{% endfor %}
+
+
+<h2>Borrowing History</h2>
+{% for borrowing in borrowing_history %}
+    <div style="background: #fff; padding: 1rem; margin-bottom: 1rem; border-radius: 5px;">
+        <p>{{ borrowing.book.title }} - Borrowed: {{ borrowing.borrowed_date|date }} - Returned: {{ borrowing.returned_date|date }}</p>
+        {% if borrowing.fine_amount > 0 %}
+            <p style="color: red;">Fine Paid: ${{ borrowing.fine_amount }}</p>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No borrowing history.</p>
+{% endfor %}
+{% endblock %}
